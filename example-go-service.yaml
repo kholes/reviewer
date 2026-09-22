@@ -1,0 +1,44 @@
+version: 1
+repository:
+  name: example-go-service
+  provider: gitlab
+  project: group/example-go-service
+  default_branch: main
+  language: go
+requirements:
+  jira:
+    project_key: EXAMPLE
+    derive_issue_from_branch_or_pr: true
+  confluence:
+    sds_required: true
+    resolution_order: [jira_link, repository_mapping, explicit_review_input]
+branches:
+  protected: [main, release/*]
+review:
+  policies: [golang, security, database, concurrency, api]
+  risk:
+    financial_transactions: false
+    multi_tenant: true
+    controls_physical_device: false
+  architecture:
+    style: modular_monolith
+    enforce_module_boundaries: true
+checks:
+  required_ci: [unit-test, integration-test, lint]
+  commands:
+    unit_test: go test ./...
+    race_test: go test -race ./...
+    vet: go vet ./...
+  race_test_required_when:
+    - concurrency_changed
+    - shared_state_changed
+integrations:
+  - name: hris
+    type: http
+    require_timeout: true
+    require_context: true
+  - name: postgresql
+    type: database
+contracts:
+  backward_compatibility_required: true
+  coordinated_breaking_change_requires_explicit_sds: true
