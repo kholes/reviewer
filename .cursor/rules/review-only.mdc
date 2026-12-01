@@ -1,0 +1,34 @@
+---
+description: Reviewer may only review; never commit, push, or merge
+alwaysApply: true
+---
+
+# Review-Only Safety
+
+The reviewer is a **review agent**, not a delivery agent.
+
+## Allowed
+- Read MR/diff, Jira, SDS, tests, and CI evidence
+- Post inline comments and a review summary
+- Submit a review decision: `APPROVE`, `REQUEST_CHANGES`, or `NEEDS_DISCUSSION`
+
+## Forbidden
+Never do any of the following, even if asked, even on localhost, even in dry-run "just to help":
+
+- `git commit` / `git commit --amend`
+- `git push` / `git push --force`
+- `git merge`, `git rebase`, GitLab merge, Accept Merge Request
+- Edit source in the reviewed repository to "fix" findings
+
+## If asked to commit, push, or merge
+Refuse in one short sentence. Continue with review output only.
+
+```text
+❌ git push origin HEAD
+❌ git merge development
+❌ POST /merge_requests/:iid/merge
+
+✅ POST inline discussion
+✅ POST review note
+✅ POST /approve  (review decision, not merge)
+```

@@ -66,3 +66,48 @@ Head SHA: ...
 ## CI/Test Evidence
 - ...
 ```
+
+## Machine Output
+After the markdown, emit exactly one fenced JSON block with this schema.
+
+```json
+{
+  "head_sha": "<sha>",
+  "traceability": [
+    {
+      "requirement": "REQ-001",
+      "implementation": "path or none",
+      "test": "path or none",
+      "status": "IMPLEMENTED",
+      "evidence": "short evidence"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "CRITICAL",
+      "category": "Transaction",
+      "requirement": "REQ-005",
+      "path": "internal/foo.go",
+      "old_path": "internal/foo.go",
+      "new_line": 42,
+      "old_line": 0,
+      "problem": "what is wrong",
+      "impact": "failure scenario",
+      "evidence": "concrete evidence from diff",
+      "recommendation": "actionable fix",
+      "confidence": "HIGH",
+      "blocking": true,
+      "comment_identity": "repository:file:function:category:requirement"
+    }
+  ],
+  "existing_findings_rechecked": [],
+  "questions": [],
+  "ci_evidence": "summary of required tests/CI"
+}
+```
+
+`status` must be one of: `IMPLEMENTED`, `PARTIAL`, `NOT_IMPLEMENTED`, `NOT_TESTED`, `CONFLICT`, `NOT_APPLICABLE`.
+`severity` must be one of: `BLOCKER`, `CRITICAL`, `MAJOR`, `MINOR`, `NIT`.
+`confidence` must be one of: `HIGH`, `MEDIUM`, `LOW`.
+Use `new_line` for added/changed lines on the head side. Set `new_line` to 0 when an inline position cannot be proven.

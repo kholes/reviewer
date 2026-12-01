@@ -1,0 +1,60 @@
+version: 1
+repository:
+  name: tije-smpob-api
+  provider: gitlab
+  host: https://repo.transjakarta.co.id
+  project: smpob/tije-smpob-api
+  default_branch: main
+  language: go
+requirements:
+  jira:
+    site: https://smpobtransjakarta.atlassian.net
+    project_key: DEL
+    derive_issue_from_branch_or_pr: true
+  confluence:
+    sds_required: true
+    site: https://smpobtransjakarta.atlassian.net/wiki
+    space_key: SDS
+    resolution_order: [jira_link, repository_mapping, explicit_review_input]
+branches:
+  protected: [main, development, release/*]
+review:
+  policies: [golang, security, database, concurrency, api]
+  risk:
+    financial_transactions: false
+    multi_tenant: true
+    controls_physical_device: true
+  architecture:
+    style: layered
+    layout: handlers/repository/dto/middlewares/routers
+    enforce_module_boundaries: false
+checks:
+  required_ci: []
+  commands:
+    unit_test: go test ./...
+    race_test: go test -race ./...
+    vet: go vet ./...
+  race_test_required_when:
+    - concurrency_changed
+    - shared_state_changed
+integrations:
+  - name: postgresql
+    type: database
+    databases: [smpob, tracking, cctv, anomaly]
+  - name: redis
+    type: cache
+    require_timeout: true
+    require_context: true
+  - name: mqtt
+    type: messaging
+    require_timeout: true
+    require_context: true
+  - name: minio
+    type: object_storage
+    require_timeout: true
+contracts:
+  backward_compatibility_required: true
+  coordinated_breaking_change_requires_explicit_sds: true
+  consumers:
+    - smpob/mobile
+    - smpob/asg-pis

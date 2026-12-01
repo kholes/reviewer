@@ -80,3 +80,19 @@ Correctness cannot be finalized because authoritative requirements conflict or a
 
 No assumption should be used to approve until the source of truth is clarified.
 ```
+
+## Machine Output
+After the markdown, emit exactly one fenced JSON block with this schema.
+
+```json
+{
+  "decision": "APPROVE",
+  "head_sha": "<sha>",
+  "summary_markdown": "full markdown summary that will be posted to the MR",
+  "blocking_findings": ["F-001"],
+  "required_before_approval": [],
+  "gate_failures": []
+}
+```
+
+`decision` must be one of: `APPROVE`, `REQUEST_CHANGES`, `NEEDS_DISCUSSION`.

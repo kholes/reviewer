@@ -11,6 +11,7 @@ requirements:
     derive_issue_from_branch_or_pr: true
   confluence:
     sds_required: true
+    space_key: SDS
     resolution_order: [jira_link, repository_mapping, explicit_review_input]
 branches:
   protected: [main, release/*]

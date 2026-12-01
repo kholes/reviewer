@@ -7,6 +7,9 @@ reviewer:
   comment_deduplication: true
   require_current_head_sha_for_decision: true
   post_non_blocking_nits: false
+  max_diff_chars: 400000
+  llm_temperature: 0.1
+  llm_max_tokens: 8000
 source_of_truth:
   precedence: [approved_sds, jira_acceptance_criteria, jira_description, explicit_contract, adr, repository_documentation, existing_compatible_behavior, implementation]
   unresolved_conflict_decision: NEEDS_DISCUSSION
@@ -24,6 +27,8 @@ write_policy:
   allow_approve: true
   allow_request_changes: true
   allow_source_code_write: false
+  allow_commit: false
+  allow_push: false
   allow_merge: false
 confidence:
   blocking_finding_minimum: HIGH

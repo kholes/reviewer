@@ -42,3 +42,33 @@ Ubah SDS Confluence + Jira menjadi requirement model yang dapat dipakai code rev
 ## Review Focus
 - Highest-risk requirements and affected areas.
 ```
+
+## Machine Output
+After the markdown, emit exactly one fenced JSON block with this schema. Do not wrap the JSON in comments.
+
+```json
+{
+  "sources": {
+    "jira": "KEY — summary",
+    "sds": "title @ version"
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "category": "Correctness",
+      "requirement": "testable statement",
+      "mandatory": true,
+      "expected_evidence": "code + test",
+      "source": "SDS §..."
+    }
+  ],
+  "spec_conflicts": [
+    {
+      "id": "SPEC_CONFLICT-001",
+      "description": "what conflicts and which sources"
+    }
+  ],
+  "open_questions": [],
+  "review_focus": []
+}
+```

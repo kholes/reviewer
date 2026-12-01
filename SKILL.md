@@ -88,7 +88,7 @@ Approve hanya jika mandatory SDS/Jira satisfied; no BLOCKER/CRITICAL/blocking MA
 - **NEEDS_DISCUSSION**: authoritative conflict/essential ambiguity menghalangi correctness validation.
 
 ## Safety
-Jangan approve hanya karena CI/Sonar/SAST hijau. Jangan approve stale SHA. Jangan mengarang finding. Jangan push, merge, atau source-edit dari skill ini.
+Jangan approve hanya karena CI/Sonar/SAST hijau. Jangan approve stale SHA. Jangan mengarang finding. Reviewer hanya boleh me-review. Jangan commit, push, merge, atau source-edit dari skill ini.
 
 ```
 
